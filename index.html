@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#151714" />
+  <meta name="description" content="LuxeDine restaurant ordering" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>LuxeDine — Dining, refined</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>LUXE<span class="gold">DINE</span><small>DINING, REFINED</small></span></a>
+      <div class="top-actions"><span class="table-pill" id="table-pill">TABLE 01</span><button class="icon-btn" id="cart-open" aria-label="Open cart">Bag <b id="cart-count">0</b></button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">A BETTER WAY TO DINE</div>
+        <h1>Good food.<br><em>Beautifully</em> served.</h1>
+        <p>Explore our menu, choose your favourites, and we'll take care of the rest.</p>
+        <div class="hero-meta"><span>✦ FRESHLY PREPARED</span><span>✦ MADE WITH CARE</span></div>
+      </section>
+      <section class="menu-section">
+        <div class="section-head"><div><div class="eyebrow">THE MENU</div><h2>Find your favourite</h2></div><span class="muted" id="menu-count">06 ITEMS</span></div>
+        <div class="categories" id="categories"></div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </section>
+      <section class="order-section">
+        <div class="section-head"><div><div class="eyebrow">YOUR EXPERIENCE</div><h2>Made simple</h2></div></div>
+        <div class="steps"><div><b>01</b><strong>Choose</strong><p>Browse the menu and add what you love.</p></div><div><b>02</b><strong>Order</strong><p>Send your order directly to our team.</p></div><div><b>03</b><strong>Enjoy</strong><p>Relax while we prepare your meal.</p></div></div>
+      </section>
+    </main>
+    <footer><span class="brand-foot">LUXE<span class="gold">DINE</span></span><span>Thoughtfully made. Happily served.</span><button id="admin-open" class="text-btn">Staff access</button></footer>
+  </div>
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="drawer">
+      <div class="drawer-head"><div><div class="eyebrow">YOUR SELECTION</div><h2>Your order</h2></div><button class="close-btn" data-close="cart-overlay">×</button></div>
+      <div id="cart-lines" class="cart-lines"></div>
+      <div class="cart-bottom"><div class="total-line"><span>Subtotal</span><strong id="subtotal">₹0</strong></div><div class="field"><label for="customer-name">Name (optional)</label><input id="customer-name" placeholder="Your name" /></div><div class="field"><label>Payment method</label><div class="payment-choice"><label><input type="radio" name="payment" value="Cash" checked /> Cash</label><label><input type="radio" name="payment" value="UPI" /> UPI</label></div></div><button class="primary-btn" id="place-order">Place order <span>→</span></button><p class="tiny-note">UPI is recorded as a payment preference in this demo. No money is charged.</p></div>
+    </aside>
+  </div>
+  <div class="overlay" id="admin-overlay" aria-hidden="true">
+    <aside class="drawer admin-drawer">
+      <div class="drawer-head"><div><div class="eyebrow">RESTAURANT CONSOLE</div><h2>Staff dashboard</h2></div><button class="close-btn" data-close="admin-overlay">×</button></div>
+      <div id="admin-login"><p class="muted">Demo access only. Default PIN: <b>1234</b></p><div class="field"><label for="admin-pin">Staff PIN</label><input id="admin-pin" type="password" inputmode="numeric" placeholder="Enter PIN" /></div><button class="primary-btn" id="admin-login-btn">Continue →</button></div>
+      <div id="admin-panel" hidden><div class="admin-tabs"><button class="active" data-tab="orders">Orders</button><button data-tab="menu">Menu</button></div><div id="admin-content"></div></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
