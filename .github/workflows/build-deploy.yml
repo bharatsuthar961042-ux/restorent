@@ -44,6 +44,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
+      - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
       - name: Build debug APK
